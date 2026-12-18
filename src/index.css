@@ -10,10 +10,18 @@
     margin: 0;
     padding: 0;
 }
+
+html {
+    font-size: 16px;
+}
+
+#root {
+    font-size: clamp(16px, 1.8vw, 24px);
+}
+
 body {
     background-color: var(--main-bg-color);
     font-family: "Segoe UI", sans-serif;
-    font-size: 1rem;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -21,5 +29,5 @@ body {
 }
 
 .container {
-    max-width: 350px;
+    max-width: clamp(350px, 70vw, 1000px);
 }

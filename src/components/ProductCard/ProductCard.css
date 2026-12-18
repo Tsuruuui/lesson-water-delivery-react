@@ -9,3 +9,68 @@
     gap: 30px;
     box-shadow: 0 4px 20px 13px rgba(0, 0, 0, 0.1);
 }
+
+.item-info {
+    text-align: center;
+}
+
+.item-info img {
+    margin-top: 30px;
+    width: clamp(200px, 16vw, 280px);
+}
+
+.pump-choice {
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.counter-btn {
+    background-color: var(--primary-color);
+    color: var(--card-bg-color);
+    font-weight: 700;
+    font-size: clamp(24px, 1.6vw, 28px);
+    width: clamp(40px, 2.8vw, 48px);
+    height: clamp(40px, 2.8vw, 48px);
+    font-family: "Segoe UI", sans-serif;
+    border-radius: 50%;
+    border: 1px solid var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+}
+
+.counter-btn:disabled {
+    background-color: #7e8c97;
+    border: 1px solid #7e8c97;
+    cursor: default;
+}
+.counter-value {
+    font-weight: 600;
+    width: 2ch;
+    text-align: center;
+}
+
+#pump {
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+
+.pump-choice p {
+    margin-top: 5px;
+    font-size: 0.8em;
+    color: var(--light-text);
+}
+
+.gift-icon {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
