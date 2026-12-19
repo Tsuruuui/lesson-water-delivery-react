@@ -20,6 +20,8 @@ function ProductCard() {
 
     const subTotal: number = waterPrice * cnt;
     const finalPrice: number = needAPump ? subTotal + pumpPrice : subTotal;
+
+    const isGiftVisible: boolean = cnt >= 5;
     return (
         <div className="card container">
 
@@ -35,7 +37,7 @@ function ProductCard() {
                 <button disabled={isDisabledTen} onClick={incNumberPlusOne} id="plus" className="counter-btn">+</button>
             </div>
 
-            <div className="gift" hidden>
+            <div className="gift" hidden={!isGiftVisible}>
                 <i className='fa-solid fa-gift gift-icon'></i>
                 <span>Бесплатный подъем на этаж!</span>
             </div>
