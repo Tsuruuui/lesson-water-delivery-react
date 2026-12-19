@@ -1,6 +1,18 @@
 import './ProductCard.css';
+import { useState } from "react";
 
 function ProductCard() {
+    const [cnt, setCnt] = useState(1);
+
+    const isDisabledOne: boolean = cnt <= 1;
+    const isDisabledTen: boolean = cnt >= 10;
+
+    const incNumberPlusOne = () => {
+        setCnt(() => cnt + 1);
+    }
+    const incNumberMinusOne = () => {
+        setCnt(() => cnt > 1 ? cnt - 1 : 0);
+    }
     return (
         <div className="card container">
 
@@ -11,9 +23,9 @@ function ProductCard() {
             </div>
 
             <div className="buttons">
-                <button id="minus" className="counter-btn">-</button>
-                <span id="count" className="counter-value">0</span>
-                <button id="plus" className="counter-btn">+</button>
+                <button disabled={isDisabledOne} onClick={incNumberMinusOne} id="minus" className="counter-btn">-</button>
+                <span id="count" className="counter-value">{cnt}</span>
+                <button disabled={isDisabledTen} onClick={incNumberPlusOne} id="plus" className="counter-btn">+</button>
             </div>
 
             <div className="gift" hidden>
