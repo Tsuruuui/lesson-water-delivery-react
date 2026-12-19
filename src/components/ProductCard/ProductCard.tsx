@@ -2,7 +2,11 @@ import './ProductCard.css';
 import { useState } from "react";
 
 function ProductCard() {
+    const waterPrice: number = 400;
+    const pumpPrice: number = 300;
+
     const [cnt, setCnt] = useState(1);
+    const [needAPump, setNeedAPump] = useState(false);
 
     const isDisabledOne: boolean = cnt <= 1;
     const isDisabledTen: boolean = cnt >= 10;
@@ -13,13 +17,16 @@ function ProductCard() {
     const incNumberMinusOne = () => {
         setCnt(() => cnt > 1 ? cnt - 1 : 0);
     }
+
+    const subTotal: number = waterPrice * cnt;
+    const finalPrice: number = needAPump ? subTotal + pumpPrice : subTotal;
     return (
         <div className="card container">
 
             <div className="item-info">
                 <h2>Вода питьевая негазированная 19л</h2>
                 <img src="/img/bottle.jpg" alt="bottle of water" />
-                    <p>Цена за шт: <span id="water-price"></span> рублей</p>
+                    <p>Цена за шт: <span id="water-price">{waterPrice}</span> рублей</p>
             </div>
 
             <div className="buttons">
@@ -35,13 +42,13 @@ function ProductCard() {
 
             <div className="pump-choice">
                 <label htmlFor="pump">Добавить помпу
-                    <input type="checkbox" id="pump" />
+                    <input checked={needAPump} onChange={(e) => setNeedAPump(e.target.checked)} type="checkbox" id="pump" />
                 </label>
-                <p>(Фиксированная доплата <span id="pump-price"></span> рублей ко всему заказу)</p>
+                <p>(Фиксированная доплата <span id="pump-price">{pumpPrice}</span> рублей ко всему заказу)</p>
             </div>
 
             <div>
-                <p>К оплате: <strong id="total-price"></strong> рублей</p>
+                <p>К оплате: <strong id="total-price">{finalPrice}</strong> рублей</p>
             </div>
 
         </div>
