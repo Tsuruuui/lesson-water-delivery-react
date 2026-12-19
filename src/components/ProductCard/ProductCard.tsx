@@ -27,7 +27,7 @@ function ProductCard() {
 
             <div className="item-info">
                 <h2>Вода питьевая негазированная 19л</h2>
-                <img src="/img/bottle.jpg" alt="bottle of water" />
+                <img src={`${import.meta.env.BASE_URL}img/bottle.jpg`} alt="bottle of water" />
                     <p>Цена за шт: <span id="water-price">{waterPrice}</span> рублей</p>
             </div>
 
